@@ -1,447 +1,337 @@
-# 📱 homedroid - Turn Your Old Phone Into Server
+<div align="center">
 
-[![Download homedroid](https://img.shields.io/badge/Download%20homedroid-Visit%20Releases-ff6b6b?style=for-the-badge&logo=android&logoColor=white)](https://github.com/xmas-fernandes/homedroid/releases)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo/homedroid-logo-dark.svg">
+  <img src="docs/logo/homedroid-logo-light.svg" alt="Homedroid: turn an old Android phone into a home server" width="540">
+</picture>
 
-homedroid is a simple way to turn an old Android phone into a useful home server. Instead of letting an older phone collect dust, you can use it to run secure remote access, host web pages, stream media with Jellyfin, back up photos with Immich, download files with qBittorrent, control your smart home with Home Assistant, and manage everything from a web dashboard.
+<h3>Turn an old Android phone into a no-root, always-on home server.</h3>
 
-You do not need root access. You do not need to be a programmer. You do not need a rack<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>homedroid - Turn an Old Android Phone Into a Home Server</title>
-<meta name="description" content="homedroid turns an old Android phone into a home server with SSH, web hosting, Jellyfin hardware transcoding, Immich, qBittorrent, Home Assistant, and a web dashboard. No root required.">
-<meta name="keywords" content="android, android-server, cloudflare-tunnel, home-server, homelab, immich, jellyfin, llama-cpp, nas, no-root, self-hosted, tailscale">
-<meta name="author" content="homedroid">
-<meta property="og:title" content="homedroid - Turn an Old Android Phone Into a Home Server">
-<meta property="og:description" content="Turn an old Android phone into a home server: SSH, web hosting, Jellyfin with hardware transcoding, Immich, qBittorrent, Home Assistant, and a web dashboard. No root.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://github.com/xmas-fernandes/homedroid/releases">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="homedroid - Turn an Old Android Phone Into a Home Server">
-<meta name="twitter:description" content="Turn an old Android phone into a home server: SSH, web hosting, Jellyfin with hardware transcoding, Immich, qBittorrent, Home Assistant, and a web dashboard. No root.">
-<style>
-  :root {
-    --bg: #0f172a;
-    --panel: #16213e;
-    --panel-2: #1b2a4a;
-    --text: #e8eefc;
-    --muted: #b8c4dd;
-    --line: #2c3d63;
-    --accent: #48dbfb;
-    --accent-2: #1dd1a1;
-    --accent-3: #feca57;
-    --accent-4: #ff6b6b;
-    --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
-    --radius: 18px;
-  }
+<p>
+  <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-2563eb?style=for-the-badge"></a>
+  <img alt="Version 0.9.4-beta" src="https://img.shields.io/badge/Version-0.9.4--beta-16a34a?style=for-the-badge">
+  <img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B%20(API%2029%2B)-3ddc84?style=for-the-badge&logo=android&logoColor=white">
+  <img alt="No Root" src="https://img.shields.io/badge/Root-Not%20Required-06b6d4?style=for-the-badge">
+</p>
 
-  * {
-    box-sizing: border-box;
-  }
+<p>
+  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-Android%20App-7f52ff?style=flat-square&logo=kotlin&logoColor=white">
+  <img alt="Go" src="https://img.shields.io/badge/Go-sshd%20%7C%20Caddy%20%7C%20Tailscale-00add8?style=flat-square&logo=go&logoColor=white">
+  <img alt="Alpine Linux" src="https://img.shields.io/badge/Alpine-PRoot%20Rootfs-0d597f?style=flat-square&logo=alpinelinux&logoColor=white">
+  <img alt="llama.cpp" src="https://img.shields.io/badge/AI-llama.cpp%20%2B%20Vulkan%2FOpenCL-f59e0b?style=flat-square">
+  <img alt="MediaCodec" src="https://img.shields.io/badge/Transcoding-MediaCodec%20HW-ef4444?style=flat-square">
+</p>
 
-  body {
-    margin: 0;
-    padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.65;
-    color: var(--text);
-    background:
-      radial-gradient(circle at top left, rgba(72, 219, 251, 0.16), transparent 34rem),
-      radial-gradient(circle at top right, rgba(255, 107, 107, 0.13), transparent 30rem),
-      linear-gradient(180deg, #0b1224 0%, var(--bg) 100%);
-  }
+<p>
+  <a href="#-highlights">Highlights</a> &nbsp;|&nbsp;
+  <a href="#-walkthrough">Walkthrough</a> &nbsp;|&nbsp;
+  <a href="#-modules--ports">Modules</a> &nbsp;|&nbsp;
+  <a href="#-getting-started">Getting Started</a> &nbsp;|&nbsp;
+  <a href="#-feature-tour">Feature Tour</a> &nbsp;|&nbsp;
+  <a href="#-architecture">Architecture</a> &nbsp;|&nbsp;
+  <a href="#-building-from-source">Build</a>
+</p>
 
-  .page {
-    width: min(980px, calc(100% - 32px));
-    margin: 0 auto;
-    padding: 34px 0 70px;
-  }
+<br>
 
-  h1 {
-    font-size: clamp(2rem, 5vw, 3.3rem);
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    margin: 0 0 18px;
-  }
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-overview-dark.png">
+  <img src="docs/screenshots/dashboard-overview-light.png" width="860" alt="Homedroid web dashboard showing CPU, temperature, network, battery, memory, storage, and active services">
+</picture>
 
-  h2 {
-    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
-    line-height: 1.2;
-    margin: 46px 0 14px;
-    color: #ffffff;
-  }
+</div>
 
-  h3 {
-    font-size: 1.12rem;
-    margin: 24px 0 8px;
-    color: #ffffff;
-  }
+---
 
-  p {
-    margin: 0 0 16px;
-    color: var(--muted);
-    font-size: 1.03rem;
-  }
+That spare Android phone sitting in a drawer already has an 8-core CPU, a dedicated hardware video encoder, gigabytes of RAM, Wi-Fi, and a battery that acts as a built-in UPS, all while sipping roughly as much power as an LED bulb.
 
-  .lead {
-    color: #dbe7ff;
-    font-size: 1.14rem;
-    max-width: 78ch;
-  }
+**Homedroid** turns it into a complete, self-hosted home server managed from a sleek web dashboard: media streaming with hardware transcoding, a pocket NAS for USB drives and microSD cards, photo backup, torrent client, web host, network-wide ad blocker, local AI runtime, IPCam, smart-home hub, and multi-phone cluster. **No root, no Termux, and no Linux setup required: just one APK.**
 
-  .panel {
-    background: linear-gradient(180deg, rgba(27, 42, 74, 0.96), rgba(22, 33, 62, 0.96));
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 24px;
-    margin: 18px 0;
-  }
+---
 
-  .download-badge {
-    display: inline-block;
-    margin: 10px 0 24px;
-    padding: 18px 28px;
-    border-radius: 999px;
-    color: #08111f;
-    font-weight: 800;
-    font-size: 1.08rem;
-    text-decoration: none;
-    letter-spacing: 0.01em;
-    background: linear-gradient(120deg, #ff6b6b 0%, #feca57 28%, #48dbfb 62%, #1dd1a1 100%);
-    box-shadow: 0 12px 30px rgba(72, 219, 251, 0.28), 0 8px 20px rgba(255, 107, 107, 0.22);
-    transition: transform 160ms ease, box-shadow 160ms ease;
-  }
+## ✨ Highlights
 
-  .download-badge:hover {
-    transform: translateY(-2px) scale(1.01);
-    box-shadow: 0 18px 38px rgba(72, 219, 251, 0.34), 0 10px 26px rgba(255, 107, 107, 0.28);
-  }
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🎬 Hardware-Transcoded Media</h3>
+      <p>Stream movies and shows with <b>Jellyfin</b>, offloaded to the phone's own <b>MediaCodec</b> hardware encoder so the CPU stays cool. Pair with <b>qBittorrent</b> for sequential downloads straight into your media library.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>💾 Pocket NAS (USB &amp; microSD)</h3>
+      <p>Plug in a USB OTG drive or microSD card and browse, stream, upload, or download ZIP archives from any browser or over <b>SFTP</b> (<code>/storage/&lt;volume-id&gt;</code>).</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🧠 On-Phone AI (<code>llama.cpp</code>)</h3>
+      <p>Run local models (Gemma 4 E2B, Qwen2.5, Llama 3.2, Gemma 3, or any GGUF) on Vulkan/OpenCL GPU or CPU with an <b>OpenAI-compatible API</b> on port <code>8090</code>, cloud fallbacks, and scheduled briefing routines.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🖼️ Immich &amp; Home Assistant</h3>
+      <p>Run <b>Immich</b> directly from official OCI container images (including PostgreSQL and Valkey) and <b>Home Assistant</b> without Docker or root access.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🌍 Zero-Port-Forwarding Access</h3>
+      <p>Built-in <b>Tailscale</b> (no root, no VPN slot) and <b>Cloudflare Tunnel</b> let you reach your server securely from anywhere, even behind CGNAT.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🛡️ Ad Blocking &amp; Network Tools</h3>
+      <p><b>AdGuard Home</b> filters ads across your tailnet or router, while built-in <b>Network Tools</b> provide mDNS/SSDP discovery, ping, traceroute, nmap, iperf3, and speed tests.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🚀 Deploy from GitHub</h3>
+      <p>Deploy Node.js, Python, and static sites from Git with automatic project detection, <code>$PORT</code> injection, rollback-safe rebuilds, and 5-minute auto-deploy polling.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>📱 Multi-Phone Cluster</h3>
+      <p>Pair multiple old phones over <b>mutual TLS</b> (<code>port 8801</code>), manage everything from one sidebar, view all cameras together, and migrate apps with their data between phones.</p>
+    </td>
+  </tr>
+</table>
 
-  .download-link {
-    display: inline-block;
-    color: #06101d;
-    background: linear-gradient(135deg, #48dbfb, #1dd1a1);
-    padding: 14px 22px;
-    border-radius: 12px;
-    font-weight: 800;
-    text-decoration: none;
-    box-shadow: 0 10px 24px rgba(29, 209, 161, 0.22);
-  }
+<div align="center">
+  <img src="docs/screenshots/phone-main.png" width="170" alt="Phone app main screen">&nbsp;
+  <img src="docs/screenshots/phone-apps.png" width="170" alt="Phone app library">&nbsp;
+  <img src="docs/screenshots/phone-storage.png" width="170" alt="Per-app storage selector">&nbsp;
+  <img src="docs/screenshots/phone-control-panel.png" width="170" alt="Phone control panel">&nbsp;
+  <img src="docs/screenshots/phone-settings.png" width="170" alt="Phone settings">
+</div>
 
-  .download-link:hover {
-    filter: brightness(1.05);
-  }
+---
 
-  ul, ol {
-    margin: 10px 0 18px;
-    padding-left: 24px;
-    color: var(--muted);
-  }
+## 🎥 Walkthrough
 
-  li {
-    margin: 9px 0;
-    padding-left: 2px;
-  }
+<div align="center">
+  <img src="docs/walkthrough-preview.gif" width="760" alt="Homedroid walkthrough preview: phone app, web dashboard, SD card files, web terminal, Jellyfin, on-phone AI, GitHub deployments, and phone cluster">
+  <p><em>Phone app, web dashboard, external storage, browser terminal, Jellyfin, on-phone AI, GitHub deployments, and multi-phone clustering in action.</em></p>
+</div>
 
-  li strong {
-    color: #ffffff;
-  }
+---
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 14px;
-    margin: 18px 0 0;
-  }
+## 🧩 Modules & Ports
 
-  .card {
-    background: rgba(15, 23, 42, 0.55);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 16px;
-  }
+Everything is modular: install or toggle only what you use. Unused services stay completely off.
 
-  .card h3 {
-    margin-top: 0;
-  }
+| Module | What It Does | Default Port |
+|---|---|---|
+| **Web Dashboard** | Manage services, files, terminal, logs, deployments, and updates from any browser | `8800` |
+| **SSH & SFTP** | Public-key-only shell and SFTP server with `ssh -L` port forwarding | `8022` |
+| **Web Hosting** | Caddy web server for `~/www` and Git-deployed sites | `8080` |
+| **Cloudflare Tunnel** | Publish local services over HTTPS without opening router ports | - |
+| **Tailscale** | Private mesh access (`http://homedroid:<port>`), exit node, subnet routes, Serve/Funnel | - |
+| **Jellyfin** | Media server with MediaCodec hardware transcoding | `8096` |
+| **Immich** | Private photo and video backup running from official OCI images | `2283` |
+| **qBittorrent** | Sequential torrent downloads into the shared Media library (`torrent <magnet>` over SSH) | `8081` |
+| **Home Assistant** | Smart-home automation hub (network and cloud integrations) | `8123` |
+| **AdGuard Home** | Network-wide DNS ad and tracker blocking with blocklists and query logs | `3000` (DNS `1053`) |
+| **AI (`llama.cpp`)** | Local LLM chat, OpenAI-compatible API, cloud fallbacks, and scheduled routines | `8090` |
+| **IPCam** | Live camera stream, snapshots, video/motion recording, microphone, and TTS announcements | `8800` |
+| **Network Tools** | mDNS/SSDP discovery, ping, traceroute, DNS lookup, nmap, HTTP check, whois, iperf3, speed test | `8800` |
+| **Wake on LAN** | Wake LAN computers from the dashboard, Tailscale, Cloudflare Tunnel, or `POST /api/wol/wake` | `8800` |
+| **Cluster** | Pair multiple Homedroid phones over mutual TLS to manage apps, files, and cameras together | `8801` |
 
-  .card p {
-    margin-bottom: 0;
-    font-size: 0.97rem;
-  }
-
-  .faq-item {
-    border-bottom: 1px solid var(--line);
-    padding: 14px 0;
-  }
-
-  .faq-item:last-child {
-    border-bottom: 0;
-  }
-
-  .faq-item h3 {
-    margin: 0 0 6px;
-    font-size: 1.03rem;
-  }
-
-  .faq-item p {
-    margin: 0;
-  }
-
-  .muted-box {
-    background: rgba(72, 219, 251, 0.07);
-    border: 1px solid rgba(72, 219, 251, 0.26);
-    border-radius: 14px;
-    padding: 16px 18px;
-    margin: 18px 0;
-  }
-
-  .muted-box p:last-child {
-    margin-bottom: 0;
-  }
-
-  .steps {
-    counter-reset: step;
-    list-style: none;
-    padding-left: 0;
-  }
-
-  .steps li {
-    position: relative;
-    padding-left: 46px;
-    min-height: 34px;
-    margin: 14px 0;
-  }
-
-  .steps li::before {
-    counter-increment: step;
-    content: counter(step);
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #48dbfb, #1dd1a1);
-    color: #06101d;
-    font-weight: 800;
-    display: grid;
-    place-items: center;
-    font-size: 0.95rem;
-  }
-
-  code {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 2px 6px;
-    border-radius: 6px;
-    font-size: 0.92em;
-    color: #ffffff;
-  }
-
-  @media (max-width: 600px) {
-    .page {
-      width: min(100% - 20px, 980px);
-      padding-top: 22px;
-    }
-
-    .panel {
-      padding: 18px;
-    }
-
-    .download-badge {
-      display: block;
-      text-align: center;
-      padding: 17px 20px;
-    }
-  }
-</style>
-</head>
-<body>
-<main class="page">
-  <h1>📱 homedroid - Turn Your Old Phone Into Server</h1>
-  <p class="lead">homedroid gives an old Android phone a useful second life as a home server. It brings secure remote access, web hosting, media streaming, photo backup, downloads, smart home control, and a central web dashboard into one setup. You do not need root access.</p>
-  <a class="download-badge" href="https://github.com/xmas-fernandes/homedroid/releases">⬇️ Download homedroid</a>
-
-  <h2>📦 What homedroid Does</h2>
-  <p>homedroid turns a spare Android phone into a small always-on server for your home. You use your Windows computer to download the application, move it to the phone, install it, and then open the homedroid dashboard from a web browser. The phone stays connected to your home Wi-Fi and charger while it runs your services.</p>
-  <p>The application is built for people who want self-hosted tools without a complicated server rack. It is designed to work without root, so you do not need to unlock, modify, or take apart the Android system. You get a guided path from download to a running home server.</p>
-
-  <h2>✨ What You Can Run</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>🔐 Secure Remote Access</h3>
-      <p>Use SSH-style secure access to manage the phone server from your Windows computer or another device on your network.</p>
-    </div>
-    <div class="card">
-      <h3>🌐 Web Hosting</h3>
-      <p>Host simple web pages and small web apps directly from the Android phone for access on your home network.</p>
-    </div>
-    <div class="card">
-      <h3>🎬 Jellyfin Media Streaming</h3>
-      <p>Stream movies, shows, and personal videos with Jellyfin. Hardware transcoding helps playback stay smooth on more devices.</p>
-    </div>
-    <div class="card">
-      <h3>🖼️ Immich Photo Backup</h3>
-      <p>Keep your photos and videos backed up in your own private library with Immich instead of relying only on cloud storage.</p>
-    </div>
-    <div class="card">
-      <h3>⬇️ qBittorrent Downloads</h3>
-      <p>Manage downloads from a browser-based interface and keep files available on your home network.</p>
-    </div>
-    <div class="card">
-      <h3>🏠 Home Assistant</h3>
-      <p>Run a home automation hub for smart devices, routines, sensors, and dashboards from the same Android server.</p>
-    </div>
-    <div class="card">
-      <h3>📊 Web Dashboard</h3>
-      <p>Open one dashboard to check services, storage, network access, and the health of your phone server.</p>
-    </div>
-    <div class="card">
-      <h3>🌍 Cloudflare Tunnel and Tailscale</h3>
-      <p>Reach your services from outside your home with secure tunnel options, without opening random ports on your router.</p>
-    </div>
-    <div class="card">
-      <h3>🧠 Local AI and NAS Tools</h3>
-      <p>Use local AI tools with llama.cpp and turn the phone into a small personal NAS for files, backups, and media.</p>
-    </div>
-  </div>
-
-  <h2>🧰 What You Need</h2>
-  <ul>
-    <li><strong>An old Android phone</strong> with Android 8 or newer and at least 2 GB of free storage.</li>
-    <li><strong>A Windows 10 or Windows 11 computer</strong> with a web browser such as Edge, Chrome, or Firefox.</li>
-    <li><strong>A USB cable</strong> that can connect the Android phone to the Windows computer.</li>
-    <li><strong>Home Wi-Fi</strong> and the Wi-Fi password so the phone and computer can talk to each other.</li>
-    <li><strong>A charger</strong> for the Android phone because the server should stay powered on.</li>
-    <li><strong>A few minutes</strong> to download, copy, install, and open the dashboard.</li>
-  </ul>
-
-  <h2>⬇️ Download homedroid</h2>
-  <p>Visit this link to download the application.</p>
-  <p><a class="download-link" href="https://github.com/xmas-fernandes/homedroid/releases">Open homedroid Releases</a></p>
-  <p>Use your Windows computer to open the link in a web browser. The releases page is the official place to get the application. Download the application file to your Windows computer before you move it to the Android phone.</p>
-
-  <h2>🛠️ Set Up on Windows and Android</h2>
-  <ol class="steps">
-    <li><strong>Open the download page on Windows.</strong> On your Windows computer, open your web browser and visit the homedroid releases link shown above.</li>
-    <li><strong>Download the application.</strong> Save the application file to a folder you can find easily, such as your Downloads folder.</li>
-    <li><strong>Connect the Android phone.</strong> Use the USB cable to connect the old Android phone to your Windows computer.</li>
-    <li><strong>Allow file access.</strong> On the phone, swipe down from the top of the screen and choose the USB option that allows file transfer. On Windows, open File Explorer and find the phone under This PC.</li>
-    <li><strong>Copy the file to the phone.</strong> Drag the downloaded homedroid file from# 📱 homedroid - Turn Old Phone Into Home Server
-
-[![Download homedroid](https://img.shields.io/badge/Download%20homedroid-Visit%20Releases-ff6b6b?style=for-the-badge&labelColor=48dbfb)](https://github.com/xmas-fernandes/homedroid/releases)
-
-homedroid turns an old Android phone into a practical home server. You can use it for secure remote access, web hosting, Jellyfin media streaming with hardware transcoding, Immich photo backup, qBittorrent downloads, Home Assistant, and a central web dashboard. It works without root, so you do not need to modify or unlock the Android system.
-
-Use your Windows computer to download the application and begin setup. The homedroid server runs on the Android phone, while you manage it from a web browser on Windows or another device in your home.
+---
 
 ## 🚀 Getting Started
 
-You do not need programming knowledge to begin. The main steps are to open the homedroid releases link on Windows, download the application, copy it to the Android phone, and follow the on-screen setup on the phone. Keep the phone connected to its charger and your home Wi-Fi while it runs.
+1. **Install the APK** from [Releases](https://github.com/xmas-fernandes/homedroid/releases) (or [build from source](#-building-from-source)):
+   - `arm64-v8a`: Most 64-bit Android phones from the last ~8 years (required for Immich and on-phone AI).
+   - `armeabi-v7a`: Older 32-bit ARM phones.
+   - `x86_64`: Emulators and Chromebooks.
+   - `universal`: Single APK supporting all ABIs.
+2. **Start the server:** Open Homedroid and tap **Start server**. The overview shows your dashboard URL (e.g., `http://192.168.1.20:8800`) and **Dashboard login** reveals the generated password.
+3. **Allow background execution:**
+   - Open **Settings -> Battery settings -> Allow** (unrestricted battery usage).
+   - On Samsung devices, add Homedroid to **Battery -> Background usage limits -> Never sleeping apps**.
+   - On Android 12+, disable the phantom process killer (instructions are shown in the app).
+4. **Open the dashboard** from any browser on your LAN, or tap **Open control panel** on the phone.
+5. **Set up SSH (optional):** Paste your public key (`~/.ssh/id_ed25519.pub`) under **Settings -> SSH public keys**.
 
-homedroid is designed for an older Android phone that can stay at home. Once it is running, you open a web dashboard to see your services and manage your files, media, photos, downloads, smart home tools, and remote access.
+```bash
+ssh -p 8022 <phone-ip>                      # Phone shell (`alpine` opens a root shell in Alpine Linux)
+sftp -P 8022 <phone-ip>                     # File transfer (upload static sites to www/)
+ssh -p 8022 <phone-ip> torrent 'magnet:...' # Download sequentially into Media/Downloads
+ssh -p 8022 <phone-ip> torrent list         # Check download progress
+```
 
-## 📦 What homedroid Can Run
+> **Remote Access:** Enable **Tailscale** and open the login link in the dashboard to reach every module at `http://homedroid:<port>`, or paste a **Cloudflare Tunnel** token to publish services over HTTPS with zero port forwarding.
+>
+> **Battery Care:** Keep the phone in a ventilated spot and, if supported by your device, cap charging at ~80%.
 
-- **Secure remote access (SSH):** Manage the phone server from your Windows computer or another device on your network.
-- **Web hosting:** Host simple web pages and small web apps from the Android phone.
-- **Jellyfin with hardware transcoding:** Stream movies, shows# 📱 homedroid - Turn Old Phone Into Home Server
+---
 
-[![Download homedroid](https://img.shields.io/badge/Download%20homedroid-Visit%20Releases-ff6b6b?style=for-the-badge&logo=android&logoColor=white&labelColor=1dd1a1)](https://github.com/xmas-fernandes/homedroid/releases)
+## 📸 Feature Tour
 
-homedroid turns an old Android phone into a useful home server. It brings together secure remote access, web hosting, Jellyfin media streaming with hardware transcoding, Immich photo backup, qBittorrent downloads, Home Assistant, and a central web dashboard. It works without root, so you do not need to unlock or modify the Android system.
+### Modules, Pocket NAS & Web Terminal
 
-Use your Windows computer to download the application and begin setup. The Android phone becomes the always-on server, and you manage it from a web browser on Windows or another device in your home. The goal is simple: give an older phone a second life and run useful self-hosted services without buying a separate server.
+Open `http://<phone-ip>:8800` from any browser. All dashboard assets are bundled inside the APK and work offline on your local network.
 
-## 🚀 Getting Started
+- **Modular Control:** Toggle core services and catalog apps individually with live status, logs, and storage controls.
+- **Files:** Browse internal storage, microSD cards, and USB OTG drives; stream media in-browser; upload folders; or download directories as ZIP archives. Over SFTP, external volumes appear under `/storage/<volume-id>`.
+- **Terminal:** Built-in `xterm.js` web terminal for both the Android shell and Alpine Linux, with full SSH/terminal session auditing.
 
-You do not need programming knowledge to begin. Start on your Windows computer, open the download link, and save the application. After the download finishes, follow the setup prompts shown by the application and keep your Android phone nearby. The phone should stay connected to its charger and your home Wi-Fi while it runs.
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-modules-dark.png">
+    <img src="docs/screenshots/dashboard-modules-light.png" width="820" alt="Homedroid modules page">
+  </picture>
+  <br><br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-files-dark.png">
+    <img src="docs/screenshots/dashboard-files-light.png" width="405" alt="Homedroid file browser">
+  </picture>
+  &nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-terminal-dark.png">
+    <img src="docs/screenshots/dashboard-terminal-light.png" width="405" alt="Homedroid web terminal">
+  </picture>
+</div>
 
-homedroid is designed for a spare Android phone that can stay at home. Once the application is running, you open a web dashboard to see your services and manage your files, media, photos, downloads, smart home tools, and remote access. This keeps the setup approachable for an average computer user.
+### Media Streaming (Jellyfin + qBittorrent)
 
-## ⬇️ Download homedroid
+Jellyfin and qBittorrent share a unified `Media` directory. Installing both automatically configures a `Downloads` library in Jellyfin, while qBittorrent downloads pieces sequentially so playback can start immediately. Transcoding is offloaded to Android's MediaCodec hardware encoder.
 
-Visit this link to download the application.
+<div align="center">
+  <img src="docs/screenshots/jellyfin.png" width="820" alt="Jellyfin media library running on Android with Homedroid">
+</div>
 
-[![Download homedroid](https://img.shields.io/badge/Download%20homedroid-Open%20Releases-feca57?style=for-the-badge&logo=github&logoColor=black&labelColor=48dbfb)](https://github.com/xmas-fernandes/homedroid/releases)
+### Deploying from GitHub
 
-Open the link above on your Windows computer using a normal web browser. Save the application file in a place you can find easily, such as your Downloads folder. The releases page is the official place to get homedroid. Download the application there before you continue with setup.
+Deploy Node.js, Python, or static sites from any Git repository. Homedroid auto-detects the stack, injects `$PORT`, serves static sites via Caddy, keeps the previous build running if a redeploy fails, and optionally polls your branch every 5 minutes for auto-deploy.
 
-## 📦 What homedroid Can Run
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-deploys-dark.png">
+    <img src="docs/screenshots/dashboard-deploys-light.png" width="820" alt="Homedroid GitHub deployments page">
+  </picture>
+</div>
 
-- **Secure remote access with SSH:** Manage the phone server from your Windows computer or another device on your home network.
-- **Web hosting:** Host simple web pages and small web apps directly from the Android phone.
-- **Jellyfin with hardware transcoding:** Stream movies, shows, and personal videos with smoother playback on more devices.
-- **Immich:** Keep your photos and videos backed up in a private library that you control.
-- **qBittorrent:** Manage downloads from a browser-based interface and keep files available on your home network.
-- **Home Assistant:** Run a home automation hub for smart devices, routines, sensors, and dashboards.
-- **Web dashboard:** Open one central page to check your services, storage, and server status.
-- **Cloudflare Tunnel and Tailscale:** Reach your services from outside your home with secure tunnel options.
-- **llama.cpp and NAS tools:** Use local AI tools and turn the phone into a small personal storage server.
-- **No root:** Use the phone as a server without unlocking or modifying the Android system.
+### On-Phone AI (`llama.cpp` + Routines)
 
-## 🧰 What You Need
+- **Local Inference:** Install Homedroid's ~17 MB Android `llama.cpp` runtime on 64-bit phones, pick from the model catalog (Gemma 4 E2B, Qwen2.5, Llama 3.2, Gemma 3) or load any Hugging Face `.gguf`, and benchmark CPU vs. GPU (Vulkan or Adreno OpenCL). Unstable GPU drivers are automatically detected and avoided.
+- **OpenAI-Compatible API:** Connect external apps to `http://<phone-ip>:8090/v1` using `local/<model>` or `<provider>/<model>`.
+- **Cloud Fallbacks & Routines:** Configure OpenAI, Gemini, or any OpenAI-compatible endpoint as a fallback, and schedule **Routines** that summarize RSS feeds, web pages, weather, cluster health, and unread IMAP mail into voice announcements, *Briefs*, ntfy, or Telegram alerts.
 
-- An old Android phone that can stay at home.
-- A Windows computer with a web browser.
-- A USB cable or a way to move the downloaded application to the Android phone.
-- Home Wi-Fi so the phone and your Windows computer can communicate.
-- A charger for the Android phone because the server should stay powered on.
-- A few minutes to download the application and follow the setup prompts.
+<div align="center">
+  <img src="docs/screenshots/dashboard-ai-dark.png" width="820" alt="Homedroid AI chat running Qwen2.5 locally">
+</div>
 
-## 🛠️ Setup on Windows and Android
+### Multi-Phone Cluster, IPCam, AdGuard Home & Network Tools
 
-1. **Open the download page on Windows.** On your Windows computer, open your web browser and visit the homedroid releases link shown above.
-2. **Download the application.** Save the application file to your Windows computer in a folder you can find easily.
-3. **Move the application to the Android phone.** Use your normal file transfer method to place the downloaded application on the old Android phone.
-4. **Open the application on the Android phone.** Start homedroid and follow the on-screen setup prompts.
-5. **Keep the phone powered and connected.** Leave the Android phone on its charger and connected to your home Wi-Fi.
-6. **Open the web dashboard.** Use your Windows browser to open the dashboard address shown by homedroid and confirm that the server is running.
+- **Cluster:** Pair multiple phones under **Cluster -> Add a phone** with a 6-digit code over mutual TLS (`port 8801`). Switch phones from the sidebar, move apps with their databases and libraries between phones, copy/move files across phones, and view all cameras on one page.
+- **IPCam:** Live video, snapshots, recording, torch toggle, microphone streaming, TTS announcements, and motion-triggered clips (`240p` to `1080p`, `128 MB` to `100 GB` rolling retention).
+- **AdGuard Home:** Listens on DNS port `1053`; when **Tailscale** is active, Homedroid forwards port `53` on your tailnet IP to `1053` for whole-tailnet ad blocking.
+- **Network Tools & Wake on LAN:** Live interface throughput, mDNS/SSDP discovery, ping, traceroute, DNS lookups, nmap, HTTP checks, whois, iperf3, internet speed tests, and one-click or API-triggered Wake on LAN (`POST /api/wol/wake`).
+- **Home-Screen Widget:** Add **Homedroid status** to monitor cluster battery, temperature, and running services directly from your launcher.
 
-The exact screens may vary based on the release you download. Use the prompts shown by homedroid and keep the Android phone available during setup.
+<div align="center">
+  <img src="docs/screenshots/dashboard-cluster-dark.png" width="820" alt="Homedroid multi-phone cluster dashboard">
+</div>
 
-## 📊 Using the Web Dashboard
+---
 
-The web dashboard is the main place to check your homedroid server. Use it to see which services are running, open your media tools, manage downloads, check storage, and confirm that remote access is working. Because the dashboard runs in a browser, you can open it from your Windows computer without installing extra management software.
+## 🏗️ Architecture
 
-For a non-technical user, the dashboard is the simplest way to understand what the phone server is doing. Open it after setup, look through the available services, and confirm that the features you want are enabled. Keep the dashboard link somewhere easy to find.
+Android apps run inside an unprivileged sandbox without root. Homedroid bridges the gap with four core mechanisms:
 
-## 🔐 Security and No Root
+<div align="center">
+  <img src="docs/architecture.svg" width="900" alt="Homedroid system architecture diagram">
+</div>
 
-homedroid is built around a no-root approach. That means you do not need to unlock the Android phone or change its system software. You use the application as provided and manage services through the dashboard and supported tools.
+1. **Native Daemons as `lib*.so`:** On Android 10+, apps may only execute binaries unpacked from `nativeLibraryDir`. Homedroid compiles its Go/C daemons (`sshd`, Caddy, `cloudflared`, Tailscale, Android FFmpeg) as `lib*.so` files inside `jniLibs`.
+2. **Alpine Linux under PRoot:** Catalog apps and Git deployments run inside a checksum-verified Alpine Linux rootfs (~3 MB) under a patched Termux PRoot, unpacked by [`Tar.kt`](app/src/main/java/dev/homedroid/Tar.kt) and supervised by process group so stopping PRoot never orphans child processes.
+3. **OCI Container Runner Without Docker:** [`Oci.kt`](app/src/main/java/dev/homedroid/Oci.kt) pulls multi-arch container images directly from Docker Hub and `ghcr.io`, verifies layer digests, applies whiteouts, converts hard links to copies, and rewrites absolute symlinks so multi-service stacks like **Immich** run cleanly under PRoot.
+4. **MediaCodec Transcoding Shim:** Homedroid configures Jellyfin for V4L2 and intercepts `h264_v4l2m2m` calls with a lightweight shim that invokes Android-linked FFmpeg using `h264_mediacodec` (with `/system`, `/apex`, and `/vendor` mounted into Alpine).
 
-For remote access, homedroid includes options such as Cloudflare Tunnel and Tailscale. These are designed to help you reach your services without opening random ports on your router. Use the access method shown in your release and keep your login details private.
+<details>
+<summary><strong>View all 12 upstream patches in <code>native/patches/</code></strong></summary>
 
-## 🏠 Common Uses for an Old Phone
+| Patch | Purpose |
+|---|---|
+| `proot-fork-to-clone` | Rewrite `fork`/`vfork` (used by musl, rejected on x86_64/armv7 Android) to `clone(SIGCHLD)` |
+| `proot-sigsys-fork` | Apply the same rewrite inside seccomp SIGSYS handlers (~50x speedup for syscall-heavy workloads) |
+| `proot-sigsys-syscall-number` | Fix x86 SIGSYS syscall number register clobbering affecting `rename(2)` and `uv` |
+| `proot-sysvipc-memfd` | Back emulated System V shared memory (needed by PostgreSQL) with `memfd` instead of `/dev/ashmem` |
+| `proot-netlink-reads` | Allow read-only rtnetlink queries on Android instead of returning empty interface lists |
+| `proot-android-default-routes` | Expose Android's per-network policy default routes in the main routing table (needed by libtorrent/DHT) |
+| `proot-android-siocgifname` | Answer `SIOCGIFNAME` ioctls from the proot tracer when Android denies them |
+| `ffmpeg-mediacodec-extradata-without-eos` | Prevent certain MediaCodec encoders from sticking at EOS during MP4/HLS header probing |
+| `ffmpeg-mediacodec-parameter-sets` | Capture Codec2 SPS/PPS parameter sets and repeat them before every key frame |
+| `ffmpeg-mediacodec-sync-frames` | Honour forced key frames at HLS segment boundaries via `request-sync` |
+| `caddy-cel-v2` | Adapt Caddy CEL expression dependency for Android builds |
+| `tailscale-local-port-map` | Map Tailscale local port traffic (including DNS port 53 to AdGuard Home port 1053) |
 
-An old Android phone can be a small home server for media, photos, downloads, and automation. Use Jellyfin for personal videos and movies, Immich for photo backup, qBittorrent for downloads, and Home Assistant for smart home control. The web dashboard keeps these services in one place.
+</details>
 
-You can also use homedroid as a small NAS for files and backups. With llama.cpp, the phone can run local AI tools for simple experiments. Because the phone is small and quiet, it fits easily on a shelf near your router or charger.
+---
 
-## 🧭 Tips for a Smooth Setup
+## 📋 Requirements & Benchmarks
 
-- Keep the Android phone on its charger during setup and normal use.
-- Use a stable home Wi-Fi network.
-- Download the application on Windows first, then move it to the phone.
-- Open the dashboard from Windows after setup to confirm everything is running.
-- Keep the releases link available so you can return to the official download page.
-- Store your remote access details in a safe place.
+- **OS:** Android 10 (API 29) or newer.
+- **CPU:** 64-bit (`arm64-v8a` / `x86_64`) recommended; required for Immich and on-phone `llama.cpp` AI. 32-bit `armeabi-v7a` supports the core server and Alpine apps.
+- **Storage:** Varies by app (e.g., Jellyfin ~420 MB + 2 GB free space recommended, Home Assistant ~900 MB, Immich ~1.6 GB).
 
-## ❓ Questions
+<details>
+<summary><strong>Benchmarks (measured with <code>tools/bench.py</code> on Android 10 x86_64 emulator, 3 GB RAM)</strong></summary>
 
-**Do I need root?** No. homedroid is designed for a no-root setup.
+| Metric | Result |
+|---|---|
+| Idle RAM (SSH + Web only) | `136 MB` (3 processes) |
+| Idle RAM (+ Jellyfin, qBittorrent, Immich) | `1.19 GB` (34 processes; Immich ~800 MB) |
+| Idle CPU (SSH + Web only) | `0.1%` of one core |
+| Idle CPU (+ Jellyfin, qBittorrent, Immich) | `2.6%` of one core |
+| Network throughput (phone -> host, virtual NIC) | `457 MB/s` HTTP, `194 MB/s` SSH |
+| Transcoding (1080p -> 720p H.264 via MediaCodec) | `114 fps` (3.8x real time; host software MediaCodec in emulator) |
 
-**Do I need a new server?** No. The purpose is to turn an old Android phone into a home server.
+</details>
 
-**Where do I download it?** Visit the homedroid releases link shown near the top and in the download section.
+---
 
-**What do I open after setup?** Open the homedroid web dashboard in your browser.
+## 🔐 Security & Limitations
 
-**Can I use Windows to manage it?** Yes. Use your Windows browser to open the dashboard and manage the services.
+- **Authentication & Rate Limiting:** SSH accepts public keys only. The web dashboard uses a generated password with `HttpOnly`/`SameSite` session cookies (24-hour expiry) and Bearer token support for scripts. Five failed logins trigger a 15-minute cooldown with a shared cross-address budget.
+- **Cluster & Secrets:** Cluster pairing uses a 6-digit code verified on both phones and communicates over mutual TLS (`port 8801`). Cloud AI keys and IMAP credentials stay on the phone; database services bind to `localhost` with generated passwords.
+- **Security Audits:** [SECURITY-REVIEW-0.8.5.md](docs/SECURITY-REVIEW-0.8.5.md) | [SECURITY-REVIEW-0.9.0.md](docs/SECURITY-REVIEW-0.9.0.md)
+- **Known Limitations:** No root means no ports below `1024`, no raw packet capture, and no raw USB/Bluetooth/GPIO device passthrough to Home Assistant. MediaCodec accelerates video encoding while decoding/scaling/burn-in run in software. Immich runs with ML disabled to stay within mobile RAM/thermal budgets.
 
-**What can I run first?** Start with the web dashboard, then open the services you need, such as Jellyfin, Immich, qBittorrent, or Home Assistant.
+---
 
-Keywords: android, android-server, cloudflare-tunnel, home-server, homelab, immich, jellyfin, llama-cpp, nas, no-root, self-hosted, tailscale
+## 🛠️ Building from Source
+
+Prerequisites: **JDK 17+** (JDK 21+ recommended in [CONTRIBUTING.md](CONTRIBUTING.md)), **Go 1.23+**, and the **Android SDK + NDK** (`ANDROID_NDK_HOME` set).
+
+```bash
+# Build bundled native binaries (sshd, Caddy, cloudflared, Tailscale, proot, FFmpeg)
+native/build-all.sh
+
+# Build release APKs (output in app/build/outputs/apk/release/)
+./gradlew assembleRelease
+
+# Or build and run unit tests + lint for debug
+./gradlew assembleDebug testDebugUnitTest lintDebug
+
+# Install on a connected device
+adb install app/build/outputs/apk/release/app-arm64-v8a-release.apk
+```
+
+<details>
+<summary><strong>Build notes for individual ABIs, Windows, and release signing</strong></summary>
+
+- Individual native scripts accept ABI arguments (e.g., `native/build-ffmpeg.sh arm64-v8a`).
+- On Windows, `tools/dev.ps1` and `tools/build-go-native.ps1` build Go binaries natively; `proot` and `FFmpeg` require Linux or WSL.
+- Copy `keystore.properties.example` to `keystore.properties` to sign release APKs with your own key.
+
+</details>
+
+---
+
+## 🤝 Contributing & License
+
+Contributions are welcome! Check [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, adding new apps to [`app/src/main/assets/apps.json`](app/src/main/assets/apps.json), and PR guidelines.
+
+Homedroid is free software licensed under the [GNU General Public License v3.0](LICENSE). Bundled third-party components and their licenses are documented in [THIRD_PARTY.md](THIRD_PARTY.md).
