@@ -1,97 +1,156 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/homedroid-logo-dark.svg">
-    <img src="docs/logo/homedroid-logo-light.svg" alt="Homedroid: turn an old Android phone into a home server" width="520">
-  </picture>
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo/homedroid-logo-dark.svg">
+  <img src="docs/logo/homedroid-logo-light.svg" alt="Homedroid: turn an old Android phone into a home server" width="540">
+</picture>
+
+<h3>Turn an old Android phone into a no-root, always-on home server.</h3>
+
+<p>
+  <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-2563eb?style=for-the-badge"></a>
+  <img alt="Version 0.9.4-beta" src="https://img.shields.io/badge/Version-0.9.4--beta-16a34a?style=for-the-badge">
+  <img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B%20(API%2029%2B)-3ddc84?style=for-the-badge&logo=android&logoColor=white">
+  <img alt="No Root" src="https://img.shields.io/badge/Root-Not%20Required-06b6d4?style=for-the-badge">
 </p>
 
-<h1 align="center">Homedroid</h1>
-
-<p align="center">
-  <strong>Turn an old Android phone into a no-root home server.</strong>
+<p>
+  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-Android%20App-7f52ff?style=flat-square&logo=kotlin&logoColor=white">
+  <img alt="Go" src="https://img.shields.io/badge/Go-sshd%20%7C%20Caddy%20%7C%20Tailscale-00add8?style=flat-square&logo=go&logoColor=white">
+  <img alt="Alpine Linux" src="https://img.shields.io/badge/Alpine-PRoot%20Rootfs-0d597f?style=flat-square&logo=alpinelinux&logoColor=white">
+  <img alt="llama.cpp" src="https://img.shields.io/badge/AI-llama.cpp%20%2B%20Vulkan%2FOpenCL-f59e0b?style=flat-square">
+  <img alt="MediaCodec" src="https://img.shields.io/badge/Transcoding-MediaCodec%20HW-ef4444?style=flat-square">
 </p>
 
-<p align="center">
-  <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-blue.svg"></a>
-  <img alt="Version 0.9.4-beta" src="https://img.shields.io/badge/version-0.9.4--beta-2ea043">
-  <img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3ddc84">
-  <img alt="No root required" src="https://img.shields.io/badge/root-not%20needed-00e5ff">
+<p>
+  <a href="#-highlights">Highlights</a> &nbsp;|&nbsp;
+  <a href="#-walkthrough">Walkthrough</a> &nbsp;|&nbsp;
+  <a href="#-modules--ports">Modules</a> &nbsp;|&nbsp;
+  <a href="#-getting-started">Getting Started</a> &nbsp;|&nbsp;
+  <a href="#-feature-tour">Feature Tour</a> &nbsp;|&nbsp;
+  <a href="#-architecture">Architecture</a> &nbsp;|&nbsp;
+  <a href="#-building-from-source">Build</a>
 </p>
 
-<p align="center">
-  <a href="#modules">Modules</a> ·
-  <a href="#getting-started">Getting Started</a> ·
-  <a href="#feature-tour">Feature Tour</a> ·
-  <a href="#how-it-works">How It Works</a> ·
-  <a href="#security">Security</a> ·
-  <a href="#building-from-source">Building</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a>
-</p>
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-overview-dark.png">
+  <img src="docs/screenshots/dashboard-overview-light.png" width="860" alt="Homedroid web dashboard showing CPU, temperature, network, battery, memory, storage, and active services">
+</picture>
+
+</div>
 
 ---
 
-That spare Android phone in your drawer has an 8-core CPU, a hardware video encoder, gigabytes of RAM, Wi-Fi, and a battery that acts as a built-in UPS, all while drawing roughly as much power as an LED bulb.
+That spare Android phone sitting in a drawer already has an 8-core CPU, a dedicated hardware video encoder, gigabytes of RAM, Wi-Fi, and a battery that acts as a built-in UPS, all while sipping roughly as much power as an LED bulb.
 
-**Homedroid** turns it into a self-hosted home server managed from a clean web dashboard: a media server with hardware transcoding, a pocket NAS for USB drives and microSD cards, photo backup, torrent client, web host, network-wide ad blocker, local AI runtime, IPCam, smart-home hub, and multi-phone cluster. **No root, no Termux, and no Linux setup required: just one APK.**
+**Homedroid** turns it into a complete, self-hosted home server managed from a sleek web dashboard: media streaming with hardware transcoding, a pocket NAS for USB drives and microSD cards, photo backup, torrent client, web host, network-wide ad blocker, local AI runtime, IPCam, smart-home hub, and multi-phone cluster. **No root, no Termux, and no Linux setup required: just one APK.**
 
-<p align="center">
-  <img src="docs/screenshots/dashboard-overview-dark.png" width="820" alt="Homedroid web dashboard showing CPU, temperature, network, battery, memory, storage, and active services">
-</p>
+---
 
-## Highlights
+## ✨ Highlights
 
-- **Media streaming with hardware transcoding:** Run Jellyfin using the phone's own MediaCodec hardware video encoder so the CPU stays cool.
-- **Pocket NAS:** Plug in a USB drive (OTG) or microSD card and access files from any browser or over SFTP.
-- **On-phone AI:** Run `llama.cpp` locally on the phone's GPU (Vulkan / OpenCL) or CPU, with an OpenAI-compatible API (`port 8090`) and scheduled routines.
-- **Private photo backup & smart home:** Run Immich from official container images (including PostgreSQL) and Home Assistant without Docker or root.
-- **Zero-port-forwarding remote access:** Built-in Tailscale and Cloudflare Tunnel modules work behind CGNAT.
-- **Network-wide ad blocking:** AdGuard Home filters ads and trackers across your tailnet or router.
-- **GitHub deployments:** Deploy Node.js, Python, and static sites directly from Git with optional auto-deploy.
-- **Multi-phone clustering:** Pair multiple old phones over mutual TLS, view all cameras in one place, and move apps with their data between phones.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🎬 Hardware-Transcoded Media</h3>
+      <p>Stream movies and shows with <b>Jellyfin</b>, offloaded to the phone's own <b>MediaCodec</b> hardware encoder so the CPU stays cool. Pair with <b>qBittorrent</b> for sequential downloads straight into your media library.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>💾 Pocket NAS (USB &amp; microSD)</h3>
+      <p>Plug in a USB OTG drive or microSD card and browse, stream, upload, or download ZIP archives from any browser or over <b>SFTP</b> (<code>/storage/&lt;volume-id&gt;</code>).</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🧠 On-Phone AI (<code>llama.cpp</code>)</h3>
+      <p>Run local models (Gemma 4 E2B, Qwen2.5, Llama 3.2, Gemma 3, or any GGUF) on Vulkan/OpenCL GPU or CPU with an <b>OpenAI-compatible API</b> on port <code>8090</code>, cloud fallbacks, and scheduled briefing routines.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🖼️ Immich &amp; Home Assistant</h3>
+      <p>Run <b>Immich</b> directly from official OCI container images (including PostgreSQL and Valkey) and <b>Home Assistant</b> without Docker or root access.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🌍 Zero-Port-Forwarding Access</h3>
+      <p>Built-in <b>Tailscale</b> (no root, no VPN slot) and <b>Cloudflare Tunnel</b> let you reach your server securely from anywhere, even behind CGNAT.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🛡️ Ad Blocking &amp; Network Tools</h3>
+      <p><b>AdGuard Home</b> filters ads across your tailnet or router, while built-in <b>Network Tools</b> provide mDNS/SSDP discovery, ping, traceroute, nmap, iperf3, and speed tests.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🚀 Deploy from GitHub</h3>
+      <p>Deploy Node.js, Python, and static sites from Git with automatic project detection, <code>$PORT</code> injection, rollback-safe rebuilds, and 5-minute auto-deploy polling.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>📱 Multi-Phone Cluster</h3>
+      <p>Pair multiple old phones over <b>mutual TLS</b> (<code>port 8801</code>), manage everything from one sidebar, view all cameras together, and migrate apps with their data between phones.</p>
+    </td>
+  </tr>
+</table>
 
-<p align="center">
-  <img src="docs/screenshots/phone-main.png" width="200" alt="Homedroid Android app main screen">
-  <img src="docs/screenshots/phone-apps.png" width="200" alt="Homedroid app library">
-  <img src="docs/screenshots/phone-storage.png" width="200" alt="Per-app storage location selector">
-  <img src="docs/screenshots/phone-settings.png" width="200" alt="Phone app settings">
-</p>
+<div align="center">
+  <img src="docs/screenshots/phone-main.png" width="170" alt="Phone app main screen">&nbsp;
+  <img src="docs/screenshots/phone-apps.png" width="170" alt="Phone app library">&nbsp;
+  <img src="docs/screenshots/phone-storage.png" width="170" alt="Per-app storage selector">&nbsp;
+  <img src="docs/screenshots/phone-control-panel.png" width="170" alt="Phone control panel">&nbsp;
+  <img src="docs/screenshots/phone-settings.png" width="170" alt="Phone settings">
+</div>
 
-## Modules
+---
 
-Everything in Homedroid is modular: enable or install only what you need. Nothing you do not use runs.
+## 🎥 Walkthrough
 
-| Module | Description | Default Port |
+<div align="center">
+  <img src="docs/walkthrough-preview.gif" width="760" alt="Homedroid walkthrough preview: phone app, web dashboard, SD card files, web terminal, Jellyfin, on-phone AI, GitHub deployments, and phone cluster">
+  <p><em>Phone app, web dashboard, external storage, browser terminal, Jellyfin, on-phone AI, GitHub deployments, and multi-phone clustering in action.</em></p>
+</div>
+
+---
+
+## 🧩 Modules & Ports
+
+Everything is modular: install or toggle only what you use. Unused services stay completely off.
+
+| Module | What It Does | Default Port |
 |---|---|---|
 | **Web Dashboard** | Manage services, files, terminal, logs, deployments, and updates from any browser | `8800` |
 | **SSH & SFTP** | Public-key-only shell and SFTP server with `ssh -L` port forwarding | `8022` |
 | **Web Hosting** | Caddy web server for `~/www` and Git-deployed sites | `8080` |
-| **Cloudflare Tunnel** | Expose local services publicly over HTTPS without opening router ports | - |
-| **Tailscale** | Private mesh VPN access (`http://homedroid:<port>`), exit node, subnet routes, Serve/Funnel (no root, no VPN slot) | - |
+| **Cloudflare Tunnel** | Publish local services over HTTPS without opening router ports | - |
+| **Tailscale** | Private mesh access (`http://homedroid:<port>`), exit node, subnet routes, Serve/Funnel | - |
 | **Jellyfin** | Media server with MediaCodec hardware transcoding | `8096` |
-| **Immich** | Self-hosted photo and video backup running from official OCI container images | `2283` |
-| **qBittorrent** | Sequential torrent downloads into the shared Media library; `torrent <magnet>` over SSH | `8081` |
+| **Immich** | Private photo and video backup running from official OCI images | `2283` |
+| **qBittorrent** | Sequential torrent downloads into the shared Media library (`torrent <magnet>` over SSH) | `8081` |
 | **Home Assistant** | Smart-home automation hub (network and cloud integrations) | `8123` |
 | **AdGuard Home** | Network-wide DNS ad and tracker blocking with blocklists and query logs | `3000` (DNS `1053`) |
-| **AI (`llama.cpp`)** | Local LLM chat, OpenAI-compatible API, cloud fallbacks, and scheduled briefing routines | `8090` |
-| **IPCam** | Live camera stream, snapshots, video recording, motion clips, microphone, and spoken announcements | `8800` |
-| **Network Tools** | Device discovery (mDNS, SSDP/UPnP), ping, traceroute, DNS lookup, nmap, HTTP checks, whois, iperf3, and speed tests | `8800` |
-| **Wake on LAN** | Wake LAN machines from the dashboard, Tailscale, Cloudflare Tunnel, or `POST /api/wol/wake` | `8800` |
-| **Cluster** | Pair multiple Homedroid phones over mutual TLS to manage apps, files, and cameras from one dashboard | `8801` |
+| **AI (`llama.cpp`)** | Local LLM chat, OpenAI-compatible API, cloud fallbacks, and scheduled routines | `8090` |
+| **IPCam** | Live camera stream, snapshots, video/motion recording, microphone, and TTS announcements | `8800` |
+| **Network Tools** | mDNS/SSDP discovery, ping, traceroute, DNS lookup, nmap, HTTP check, whois, iperf3, speed test | `8800` |
+| **Wake on LAN** | Wake LAN computers from the dashboard, Tailscale, Cloudflare Tunnel, or `POST /api/wol/wake` | `8800` |
+| **Cluster** | Pair multiple Homedroid phones over mutual TLS to manage apps, files, and cameras together | `8801` |
 
-## Getting Started
+---
 
-1. **Install the APK** from [Releases](https://github.com/xmas-fernandes/homedroid/releases) (or [build from source](#building-from-source)):
+## 🚀 Getting Started
+
+1. **Install the APK** from [Releases](https://github.com/xmas-fernandes/homedroid/releases) (or [build from source](#-building-from-source)):
    - `arm64-v8a`: Most 64-bit Android phones from the last ~8 years (required for Immich and on-phone AI).
    - `armeabi-v7a`: Older 32-bit ARM phones.
    - `x86_64`: Emulators and Chromebooks.
-   - `universal`: Larger single APK supporting all ABIs.
-2. **Start the server:** Open Homedroid and tap **Start server**. The overview displays the dashboard URL (for example `http://192.168.1.20:8800`) and **Dashboard login** shows the generated password.
+   - `universal`: Single APK supporting all ABIs.
+2. **Start the server:** Open Homedroid and tap **Start server**. The overview shows your dashboard URL (e.g., `http://192.168.1.20:8800`) and **Dashboard login** reveals the generated password.
 3. **Allow background execution:**
    - Open **Settings -> Battery settings -> Allow** (unrestricted battery usage).
    - On Samsung devices, add Homedroid to **Battery -> Background usage limits -> Never sleeping apps**.
-   - On Android 12+, disable the phantom process killer (the app provides instructions).
-4. **Open the dashboard** from any browser on your network, or tap **Open control panel** on the phone.
-5. **Configure SSH (optional):** Paste your public key (`~/.ssh/id_ed25519.pub`) under **Settings -> SSH public keys**.
+   - On Android 12+, disable the phantom process killer (instructions are shown in the app).
+4. **Open the dashboard** from any browser on your LAN, or tap **Open control panel** on the phone.
+5. **Set up SSH (optional):** Paste your public key (`~/.ssh/id_ed25519.pub`) under **Settings -> SSH public keys**.
 
 ```bash
 ssh -p 8022 <phone-ip>                      # Phone shell (`alpine` opens a root shell in Alpine Linux)
@@ -100,106 +159,97 @@ ssh -p 8022 <phone-ip> torrent 'magnet:...' # Download sequentially into Media/D
 ssh -p 8022 <phone-ip> torrent list         # Check download progress
 ```
 
-6. **Enable remote access (optional):**
-   - **Tailscale:** Enable the Tailscale module and open the login link shown in the dashboard to reach every service privately at `http://homedroid:<port>`.
-   - **Cloudflare Tunnel:** Create a tunnel in Cloudflare Zero Trust, point a hostname at `http://localhost:<port>`, and paste the tunnel token in the dashboard.
+> **Remote Access:** Enable **Tailscale** and open the login link in the dashboard to reach every module at `http://homedroid:<port>`, or paste a **Cloudflare Tunnel** token to publish services over HTTPS with zero port forwarding.
+>
+> **Battery Care:** Keep the phone in a ventilated spot and, if supported by your device, cap charging at ~80%.
 
-> **Tip:** Keep the phone in a ventilated spot and, if your device supports charge limiting, cap charging around 80% to preserve battery health.
+---
 
-## Feature Tour
+## 📸 Feature Tour
 
-### Dashboard, Pocket NAS & Web Terminal
+### Modules, Pocket NAS & Web Terminal
 
-Open `http://<phone-ip>:8800` from any browser. All dashboard assets are bundled inside the app and work offline on your LAN.
+Open `http://<phone-ip>:8800` from any browser. All dashboard assets are bundled inside the APK and work offline on your local network.
 
-- **Files:** Browse internal storage, microSD cards, and USB OTG drives; stream media directly; upload folders; or download directories as ZIP archives. Over SFTP, external volumes are mounted under `/storage/<volume-id>`.
-- **Per-app storage:** Choose whether an app stores bulk data inside the app sandbox (no extra permissions) or on internal storage, a microSD card, or a USB drive (`Homedroid/<name>` on Android 11+). Databases and configs remain on internal storage for reliability, and apps pause cleanly if removable media is unplugged.
-- **Terminal & SSH logs:** Use the built-in browser terminal (powered by xterm.js) for either the Android shell or Alpine Linux, and inspect every SSH/terminal session and rejected login attempt.
+- **Modular Control:** Toggle core services and catalog apps individually with live status, logs, and storage controls.
+- **Files:** Browse internal storage, microSD cards, and USB OTG drives; stream media in-browser; upload folders; or download directories as ZIP archives. Over SFTP, external volumes appear under `/storage/<volume-id>`.
+- **Terminal:** Built-in `xterm.js` web terminal for both the Android shell and Alpine Linux, with full SSH/terminal session auditing.
 
-<p align="center">
-  <img src="docs/screenshots/dashboard-files-dark.png" width="405" alt="Homedroid file browser">
-  <img src="docs/screenshots/dashboard-terminal-dark.png" width="405" alt="Homedroid browser terminal">
-</p>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-modules-dark.png">
+    <img src="docs/screenshots/dashboard-modules-light.png" width="820" alt="Homedroid modules page">
+  </picture>
+  <br><br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-files-dark.png">
+    <img src="docs/screenshots/dashboard-files-light.png" width="405" alt="Homedroid file browser">
+  </picture>
+  &nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-terminal-dark.png">
+    <img src="docs/screenshots/dashboard-terminal-light.png" width="405" alt="Homedroid web terminal">
+  </picture>
+</div>
 
-### Media Streaming & Downloads (Jellyfin + qBittorrent)
+### Media Streaming (Jellyfin + qBittorrent)
 
-Jellyfin and qBittorrent share a unified `Media` directory. Installing both automatically adds a `Downloads` library in Jellyfin, while qBittorrent downloads pieces sequentially so playback can start early. Video transcoding is offloaded to the phone's MediaCodec hardware encoder.
+Jellyfin and qBittorrent share a unified `Media` directory. Installing both automatically configures a `Downloads` library in Jellyfin, while qBittorrent downloads pieces sequentially so playback can start immediately. Transcoding is offloaded to Android's MediaCodec hardware encoder.
 
-<p align="center">
-  <img src="docs/screenshots/jellyfin.png" width="820" alt="Jellyfin running on Android with Homedroid">
-</p>
+<div align="center">
+  <img src="docs/screenshots/jellyfin.png" width="820" alt="Jellyfin media library running on Android with Homedroid">
+</div>
 
 ### Deploying from GitHub
 
-Deploy Node.js, Python, or static web projects directly from a Git repository. Homedroid detects the project type, lets you configure build/start commands and environment variables (`$PORT` is injected automatically), and serves static sites via Caddy.
+Deploy Node.js, Python, or static sites from any Git repository. Homedroid auto-detects the stack, injects `$PORT`, serves static sites via Caddy, keeps the previous build running if a redeploy fails, and optionally polls your branch every 5 minutes for auto-deploy.
 
-- **Redeploy** pulls and rebuilds while keeping the previous version running if a build fails.
-- **Auto-deploy** polls the configured branch every 5 minutes without requiring a public webhook.
-
-<p align="center">
-  <img src="docs/screenshots/dashboard-deploys-dark.png" width="820" alt="Homedroid GitHub deployments page">
-</p>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-deploys-dark.png">
+    <img src="docs/screenshots/dashboard-deploys-light.png" width="820" alt="Homedroid GitHub deployments page">
+  </picture>
+</div>
 
 ### On-Phone AI (`llama.cpp` + Routines)
 
-Enable the **AI** module to run models locally on a 64-bit phone or route requests to cloud providers:
+- **Local Inference:** Install Homedroid's ~17 MB Android `llama.cpp` runtime on 64-bit phones, pick from the model catalog (Gemma 4 E2B, Qwen2.5, Llama 3.2, Gemma 3) or load any Hugging Face `.gguf`, and benchmark CPU vs. GPU (Vulkan or Adreno OpenCL). Unstable GPU drivers are automatically detected and avoided.
+- **OpenAI-Compatible API:** Connect external apps to `http://<phone-ip>:8090/v1` using `local/<model>` or `<provider>/<model>`.
+- **Cloud Fallbacks & Routines:** Configure OpenAI, Gemini, or any OpenAI-compatible endpoint as a fallback, and schedule **Routines** that summarize RSS feeds, web pages, weather, cluster health, and unread IMAP mail into voice announcements, *Briefs*, ntfy, or Telegram alerts.
 
-- **Local models:** Install Homedroid's Android build of `llama.cpp` (~17 MB) and download catalog models (including Gemma 4 E2B, Qwen2.5, Llama 3.2, and Gemma 3), paste any Hugging Face `.gguf` URL, or upload a model file. Homedroid benchmarks CPU vs. GPU (Vulkan or Qualcomm Adreno OpenCL) and automatically blacklists unstable GPU drivers.
-- **OpenAI-compatible API:** Point external apps at `http://<phone-ip>:8090/v1` using `local/<model>` or `<provider>/<model>`.
-- **Cloud fallback:** Connect OpenAI, Google Gemini, or any OpenAI-compatible endpoint (OpenRouter, Groq, Ollama, LM Studio) with API keys stored locally on the phone.
-- **Routines:** Schedule automated briefs that gather RSS feeds, web pages, weather, phone health, and unread IMAP email (without marking messages read), then deliver summaries via voice announcement, the dashboard *Briefs* view, ntfy, or Telegram.
-
-<p align="center">
+<div align="center">
   <img src="docs/screenshots/dashboard-ai-dark.png" width="820" alt="Homedroid AI chat running Qwen2.5 locally">
-</p>
+</div>
 
-### IPCam, AdGuard Home, Network Tools & Wake on LAN
+### Multi-Phone Cluster, IPCam, AdGuard Home & Network Tools
 
-- **IPCam:** Grant camera/microphone access once from the phone app to stream live video, capture photos, record clips, toggle the torch, listen to the microphone, or play spoken TTS announcements. Supports continuous motion-triggered recording with configurable resolution (`240p` to `1080p`), frame rate, rotation, motion thresholds, and rolling storage limits (`128 MB` to `100 GB`).
-- **AdGuard Home:** Listens on DNS port `1053` (since non-root Android apps cannot bind port `53`). When **Tailscale** is enabled, Homedroid forwards port `53` on the phone's tailnet IP to `1053`, letting you set the phone as a custom nameserver in Tailscale with **Override DNS servers** enabled.
-- **Network Tools:** Inspect interfaces, gateways, DNS servers, and live throughput; discover LAN devices via mDNS, SSDP/UPnP, and TCP probes; and run ping, traceroute, DNS lookups, nmap scans, HTTP checks, whois, iperf3 tests, and internet speed tests directly from the dashboard.
-- **Wake on LAN:** Save MAC addresses and wake machines from the dashboard, Tailscale, Cloudflare Tunnel, or scripts (`POST /api/wol/wake` with Bearer auth).
+- **Cluster:** Pair multiple phones under **Cluster -> Add a phone** with a 6-digit code over mutual TLS (`port 8801`). Switch phones from the sidebar, move apps with their databases and libraries between phones, copy/move files across phones, and view all cameras on one page.
+- **IPCam:** Live video, snapshots, recording, torch toggle, microphone streaming, TTS announcements, and motion-triggered clips (`240p` to `1080p`, `128 MB` to `100 GB` rolling retention).
+- **AdGuard Home:** Listens on DNS port `1053`; when **Tailscale** is active, Homedroid forwards port `53` on your tailnet IP to `1053` for whole-tailnet ad blocking.
+- **Network Tools & Wake on LAN:** Live interface throughput, mDNS/SSDP discovery, ping, traceroute, DNS lookups, nmap, HTTP checks, whois, iperf3, internet speed tests, and one-click or API-triggered Wake on LAN (`POST /api/wol/wake`).
+- **Home-Screen Widget:** Add **Homedroid status** to monitor cluster battery, temperature, and running services directly from your launcher.
 
-### Multi-Phone Cluster & Home-Screen Widget
-
-Pair multiple Android phones under **Cluster -> Add a phone** using a 6-digit verification code. Paired phones communicate over mutual TLS on port `8801`.
-
-- Switch between phones from the top of the sidebar in one unified dashboard.
-- View all apps and deployments across phones, and **Move** an app (including settings, database, and optional library) to another phone.
-- Monitor every camera on one page and copy/move files between phones.
-- Add the **Homedroid status** home-screen widget to monitor cluster health, battery, temperature, and local services at a glance.
-
-<p align="center">
+<div align="center">
   <img src="docs/screenshots/dashboard-cluster-dark.png" width="820" alt="Homedroid multi-phone cluster dashboard">
-</p>
+</div>
 
-## How It Works
+---
 
-Android apps run in an unprivileged sandbox without root. Homedroid combines several techniques to run a full Linux server stack inside an ordinary APK:
+## 🏗️ Architecture
 
-<p align="center">
+Android apps run inside an unprivileged sandbox without root. Homedroid bridges the gap with four core mechanisms:
+
+<div align="center">
   <img src="docs/architecture.svg" width="900" alt="Homedroid system architecture diagram">
-</p>
+</div>
 
-### 1. Native Daemons Packaged as Shared Libraries
+1. **Native Daemons as `lib*.so`:** On Android 10+, apps may only execute binaries unpacked from `nativeLibraryDir`. Homedroid compiles its Go/C daemons (`sshd`, Caddy, `cloudflared`, Tailscale, Android FFmpeg) as `lib*.so` files inside `jniLibs`.
+2. **Alpine Linux under PRoot:** Catalog apps and Git deployments run inside a checksum-verified Alpine Linux rootfs (~3 MB) under a patched Termux PRoot, unpacked by [`Tar.kt`](app/src/main/java/dev/homedroid/Tar.kt) and supervised by process group so stopping PRoot never orphans child processes.
+3. **OCI Container Runner Without Docker:** [`Oci.kt`](app/src/main/java/dev/homedroid/Oci.kt) pulls multi-arch container images directly from Docker Hub and `ghcr.io`, verifies layer digests, applies whiteouts, converts hard links to copies, and rewrites absolute symlinks so multi-service stacks like **Immich** run cleanly under PRoot.
+4. **MediaCodec Transcoding Shim:** Homedroid configures Jellyfin for V4L2 and intercepts `h264_v4l2m2m` calls with a lightweight shim that invokes Android-linked FFmpeg using `h264_mediacodec` (with `/system`, `/apex`, and `/vendor` mounted into Alpine).
 
-On Android 10+, apps can only execute binaries unpacked from the APK's native library directory. Homedroid cross-compiles its core daemons (custom Go `sshd`, Caddy, `cloudflared`, Tailscale, and Android FFmpeg) and packages them as `lib*.so` files in `jniLibs` so Android extracts them into an executable directory.
-
-### 2. Alpine Linux Under PRoot
-
-Catalog apps and Git deployments run inside **Alpine Linux** via a patched [Termux PRoot](https://github.com/termux/proot). On first use, Homedroid downloads and checksum-verifies the Alpine rootfs (~3 MB) and unpacks it using a built-in extractor (`Tar.kt`) that handles Android's ownership restrictions. The supervisor manages each service in its own process group so stopping or restarting proot never leaves orphaned child processes.
-
-### 3. OCI Container Images Without Docker
-
-[`Oci.kt`](app/src/main/java/dev/homedroid/Oci.kt) pulls multi-architecture OCI images directly from Docker Hub and `ghcr.io`, verifies layer digests, applies whiteout deletions, converts forbidden hard links into copies, and rewrites absolute symlinks to stay within the rootfs. This allows multi-service stacks like **Immich** (with PostgreSQL and Valkey) to run under PRoot without a Docker daemon.
-
-### 4. Hardware Video Transcoding Shim
-
-Android exposes its hardware video encoder only through **MediaCodec**, not Linux V4L2/VAAPI. Homedroid builds an Android-linked FFmpeg with MediaCodec support and configures Jellyfin to use V4L2 via a lightweight shim. When Jellyfin requests `h264_v4l2m2m`, the shim transparently invokes Android FFmpeg with `h264_mediacodec` (mounting `/system`, `/apex`, and `/vendor` into Alpine), while delegating all other operations to Jellyfin's FFmpeg.
-
-### 5. Upstream Patches (`native/patches/`)
-
-Small, documented patches adapt upstream tools to Android's sandbox:
+<details>
+<summary><strong>View all 12 upstream patches in <code>native/patches/</code></strong></summary>
 
 | Patch | Purpose |
 |---|---|
@@ -216,15 +266,18 @@ Small, documented patches adapt upstream tools to Android's sandbox:
 | `caddy-cel-v2` | Adapt Caddy CEL expression dependency for Android builds |
 | `tailscale-local-port-map` | Map Tailscale local port traffic (including DNS port 53 to AdGuard Home port 1053) |
 
-## Requirements
+</details>
+
+---
+
+## 📋 Requirements & Benchmarks
 
 - **OS:** Android 10 (API 29) or newer.
 - **CPU:** 64-bit (`arm64-v8a` / `x86_64`) recommended; required for Immich and on-phone `llama.cpp` AI. 32-bit `armeabi-v7a` supports the core server and Alpine apps.
-- **Storage:** Varies by selected apps (e.g., Jellyfin ~420 MB + 2 GB recommended free space, Home Assistant ~900 MB, Immich ~1.6 GB).
+- **Storage:** Varies by app (e.g., Jellyfin ~420 MB + 2 GB free space recommended, Home Assistant ~900 MB, Immich ~1.6 GB).
 
-## Benchmarks
-
-Measured with [`tools/bench.py`](tools/bench.py) over `adb` and SSH on an Android 10 `x86_64` emulator (3 GB RAM):
+<details>
+<summary><strong>Benchmarks (measured with <code>tools/bench.py</code> on Android 10 x86_64 emulator, 3 GB RAM)</strong></summary>
 
 | Metric | Result |
 |---|---|
@@ -235,14 +288,20 @@ Measured with [`tools/bench.py`](tools/bench.py) over `adb` and SSH on an Androi
 | Network throughput (phone -> host, virtual NIC) | `457 MB/s` HTTP, `194 MB/s` SSH |
 | Transcoding (1080p -> 720p H.264 via MediaCodec) | `114 fps` (3.8x real time; host software MediaCodec in emulator) |
 
-## Security
+</details>
 
-- **Authentication:** SSH accepts public keys only. The web dashboard uses a generated password with `HttpOnly`/`SameSite` session cookies (24-hour expiry) and supports Bearer tokens for API automation.
-- **Rate limiting:** Five failed dashboard login attempts from an address trigger a 15-minute cooldown with a shared cross-address budget.
-- **Cluster & secrets:** Cluster pairing requires manual code confirmation on both phones and communicates over mutual TLS on port `8801`. Cloud AI keys and IMAP credentials remain on the phone; database services bind to `localhost` with generated passwords.
-- **Reviews:** See [SECURITY-REVIEW-0.8.5.md](docs/SECURITY-REVIEW-0.8.5.md) and [SECURITY-REVIEW-0.9.0.md](docs/SECURITY-REVIEW-0.9.0.md) for detailed audits.
+---
 
-## Building from Source
+## 🔐 Security & Limitations
+
+- **Authentication & Rate Limiting:** SSH accepts public keys only. The web dashboard uses a generated password with `HttpOnly`/`SameSite` session cookies (24-hour expiry) and Bearer token support for scripts. Five failed logins trigger a 15-minute cooldown with a shared cross-address budget.
+- **Cluster & Secrets:** Cluster pairing uses a 6-digit code verified on both phones and communicates over mutual TLS (`port 8801`). Cloud AI keys and IMAP credentials stay on the phone; database services bind to `localhost` with generated passwords.
+- **Security Audits:** [SECURITY-REVIEW-0.8.5.md](docs/SECURITY-REVIEW-0.8.5.md) | [SECURITY-REVIEW-0.9.0.md](docs/SECURITY-REVIEW-0.9.0.md)
+- **Known Limitations:** No root means no ports below `1024`, no raw packet capture, and no raw USB/Bluetooth/GPIO device passthrough to Home Assistant. MediaCodec accelerates video encoding while decoding/scaling/burn-in run in software. Immich runs with ML disabled to stay within mobile RAM/thermal budgets.
+
+---
+
+## 🛠️ Building from Source
 
 Prerequisites: **JDK 17+** (JDK 21+ recommended in [CONTRIBUTING.md](CONTRIBUTING.md)), **Go 1.23+**, and the **Android SDK + NDK** (`ANDROID_NDK_HOME` set).
 
@@ -260,17 +319,19 @@ native/build-all.sh
 adb install app/build/outputs/apk/release/app-arm64-v8a-release.apk
 ```
 
-Individual native build scripts accept target ABIs (e.g., `native/build-ffmpeg.sh arm64-v8a`). On Windows, `tools/dev.ps1` and `tools/build-go-native.ps1` help build Go binaries (proot and FFmpeg builds require Linux or WSL). Copy `keystore.properties.example` to `keystore.properties` to sign release builds with your own key.
+<details>
+<summary><strong>Build notes for individual ABIs, Windows, and release signing</strong></summary>
 
-## Known Limitations
+- Individual native scripts accept ABI arguments (e.g., `native/build-ffmpeg.sh arm64-v8a`).
+- On Windows, `tools/dev.ps1` and `tools/build-go-native.ps1` build Go binaries natively; `proot` and `FFmpeg` require Linux or WSL.
+- Copy `keystore.properties.example` to `keystore.properties` to sign release APKs with your own key.
 
-- **No root:** Cannot bind ports below `1024` (use `8080`, `1053`, Cloudflare Tunnel, or Tailscale) and cannot perform raw packet capture or access raw USB/Bluetooth/GPIO hardware from Alpine/Home Assistant.
-- **Hardware transcoding:** Encoding (H.264/HEVC) uses MediaCodec hardware; decoding, scaling, subtitle burn-in, and HDR tone mapping run in software.
-- **Immich ML:** Immich runs with machine learning (face recognition / smart search) disabled to stay within phone memory and thermal limits.
-- **LAN HTTP:** Local dashboard and app traffic uses HTTP on your LAN; use Tailscale, Cloudflare Tunnel, or `ssh -L` for encrypted remote access.
+</details>
 
-## Contributing & License
+---
 
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, adding apps to [`app/src/main/assets/apps.json`](app/src/main/assets/apps.json), and PR guidelines.
+## 🤝 Contributing & License
 
-Homedroid is licensed under the [GNU General Public License v3.0](LICENSE). Bundled third-party components and their licenses are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+Contributions are welcome! Check [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, adding new apps to [`app/src/main/assets/apps.json`](app/src/main/assets/apps.json), and PR guidelines.
+
+Homedroid is free software licensed under the [GNU General Public License v3.0](LICENSE). Bundled third-party components and their licenses are documented in [THIRD_PARTY.md](THIRD_PARTY.md).
